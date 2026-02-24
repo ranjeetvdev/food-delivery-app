@@ -1,5 +1,6 @@
 import CustomButton from "@/components/CustomButton";
 import CustomInput from "@/components/CustomInput";
+import { signIn } from "@/lib/appwrite";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, View } from "react-native";
@@ -7,9 +8,9 @@ import { Alert, Text, View } from "react-native";
 const SignIn = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
+  const { email, password } = form;
 
   const submit = async () => {
-    const { email, password } = form;
     if (!email || !password)
       return Alert.alert(
         "Error",
@@ -19,7 +20,7 @@ const SignIn = () => {
     setIsSubmitting(true);
 
     try {
-      // Call the Appwrite Sign in function here
+      await signIn({ email, password });
 
       router.replace("/");
     } catch (error: any) {
@@ -34,14 +35,14 @@ const SignIn = () => {
       <CustomInput
         label="Email"
         placeholder="Enter your email"
-        value={form.email}
+        value={email}
         onChangeText={(value) => setForm((prev) => ({ ...prev, email: value }))}
         keyboardType="email-address"
       />
       <CustomInput
         label="Password"
         placeholder="Enter your password"
-        value={form.password}
+        value={password}
         onChangeText={(value) =>
           setForm((prev) => ({ ...prev, password: value }))
         }

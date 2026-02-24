@@ -1,5 +1,6 @@
 import CustomButton from "@/components/CustomButton";
 import CustomInput from "@/components/CustomInput";
+import { createUser } from "@/lib/appwrite";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, View } from "react-native";
@@ -7,15 +8,15 @@ import { Alert, Text, View } from "react-native";
 const SignUp = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const { name, email, password } = form;
 
   const submit = async () => {
-    const { name, email, password } = form;
     if (!name || !email || !password)
       return Alert.alert("Error", "Please fill the detail in all fields!");
 
     setIsSubmitting(true);
     try {
-      // Call the Appwrite Sign up function here
+      await createUser({ email, password, name });
 
       router.replace("/");
     } catch (error: any) {
@@ -29,20 +30,20 @@ const SignUp = () => {
       <CustomInput
         label="Full name"
         placeholder="Enter your full name"
-        value={form.name}
+        value={name}
         onChangeText={(value) => setForm((prev) => ({ ...prev, name: value }))}
       />
       <CustomInput
         label="Email"
         placeholder="Enter your email"
-        value={form.email}
+        value={email}
         onChangeText={(value) => setForm((prev) => ({ ...prev, email: value }))}
         keyboardType="email-address"
       />
       <CustomInput
         label="Password"
         placeholder="Enter your password"
-        value={form.password}
+        value={password}
         onChangeText={(value) =>
           setForm((prev) => ({ ...prev, password: value }))
         }
