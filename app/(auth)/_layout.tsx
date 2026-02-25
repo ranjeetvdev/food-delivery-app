@@ -1,5 +1,6 @@
 import { images } from "@/constants";
-import { Slot } from "expo-router";
+import userAuthStore from "@/store/auth.store";
+import { Redirect, Slot } from "expo-router";
 import React from "react";
 import {
   Dimensions,
@@ -11,7 +12,11 @@ import {
   View,
 } from "react-native";
 
-const Layout = () => {
+const AuthLayout = () => {
+  const { isAuthenticated } = userAuthStore();
+
+  if (isAuthenticated) return <Redirect href="/(tabs)" />;
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -41,4 +46,4 @@ const Layout = () => {
   );
 };
 
-export default Layout;
+export default AuthLayout;
