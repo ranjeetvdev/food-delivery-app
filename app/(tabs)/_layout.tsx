@@ -1,7 +1,7 @@
 import { Slot } from "expo-router";
 
-const Layout = () => {
+const TabLayout = () => {
   return <Slot />;
 };
 
-export default Layout;
+export default TabLayout;
