@@ -10,10 +10,10 @@ import {
 
 export const appwriteConfig = {
   endpoint: process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT,
-  platform: process.env.APP_PLATFORM,
+  platform: process.env.EXPO_PUBLIC_APP_PLATFORM,
   projectId: process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID,
-  databaseId: process.env.DATABASE_ID,
-  userCollectionId: process.env.USER_COLLECTION_ID,
+  databaseId: process.env.EXPO_PUBLIC_DATABASE_ID,
+  userCollectionId: process.env.EXPO_PUBLIC_USER_COLLECTION_ID,
 };
 
 const { endpoint, platform, projectId, databaseId, userCollectionId } =
@@ -69,7 +69,7 @@ export const signIn = async ({ email, password }: SignInParams) => {
 export const getCurrentUser = async () => {
   try {
     const currentAccount = await account.get();
-    if (!currentAccount) throw Error("No user found");
+    if (!currentAccount) throw Error("No authenticated user");
 
     const currentUser = await databases.listDocuments(
       databaseId!,
@@ -77,8 +77,8 @@ export const getCurrentUser = async () => {
       [Query.equal("accountId", currentAccount.$id)],
     );
 
-    if (!currentUser.documents[0]) throw Error("No user found");
-    return currentUser.documents[0];
+    if (!currentUser) throw Error("No user found");
+    return currentUser;
   } catch (error) {
     console.log(error);
     throw new Error(error as string);
