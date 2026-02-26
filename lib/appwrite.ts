@@ -77,8 +77,10 @@ export const getCurrentUser = async () => {
       [Query.equal("accountId", currentAccount.$id)],
     );
 
-    if (!currentUser) throw Error("No user found");
-    return currentUser;
+    const firstUser = currentUser.documents[0];
+
+    if (!firstUser) throw Error("No user found");
+    return firstUser;
   } catch (error) {
     console.log(error);
     throw new Error(error as string);
