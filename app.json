@@ -47,7 +47,8 @@
           "project": "react-native-fast-food",
           "organization": "ranjeettechsolutions"
         }
-      ]
+      ],
+      "@sentry/react-native"
     ],
     "experiments": {
       "typedRoutes": true,
