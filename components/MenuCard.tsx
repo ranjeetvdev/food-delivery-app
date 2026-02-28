@@ -8,7 +8,9 @@ const MenuCard = ({ item: { image_url, name, price } }: any) => {
     <TouchableOpacity
       className="menu-card"
       style={
-        Platform.OS === "android" && { elevation: 10, shadowColor: "#878787" }
+        Platform.OS === "android"
+          ? { elevation: 10, shadowColor: "#878787" }
+          : {}
       }
     >
       <Image

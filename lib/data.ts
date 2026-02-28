@@ -1,11 +1,27 @@
 const dummyData = {
   categories: [
-    { name: "Burgers", description: "Juicy grilled burgers" },
-    { name: "Pizzas", description: "Oven-baked cheesy pizzas" },
-    { name: "Burritos", description: "Rolled Mexican delights" },
-    { name: "Sandwiches", description: "Stacked and stuffed sandwiches" },
-    { name: "Wraps", description: "Rolled up wraps packed with flavor" },
-    { name: "Bowls", description: "Balanced rice and protein bowls" },
+    { id: "Burgers", name: "Burgers", description: "Juicy grilled burgers" },
+    { id: "Pizzas", name: "Pizzas", description: "Oven-baked cheesy pizzas" },
+    {
+      id: "Burritos",
+      name: "Burritos",
+      description: "Rolled Mexican delights",
+    },
+    {
+      id: "Sandwiches",
+      name: "Sandwiches",
+      description: "Stacked and stuffed sandwiches",
+    },
+    {
+      id: "Wraps",
+      name: "Wraps",
+      description: "Rolled up wraps packed with flavor",
+    },
+    {
+      id: "Bowls",
+      name: "Bowls",
+      description: "Balanced rice and protein bowls",
+    },
   ],
 
   customizations: [

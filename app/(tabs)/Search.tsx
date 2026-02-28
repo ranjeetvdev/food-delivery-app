@@ -1,16 +1,47 @@
 import CartButton from "@/components/CartButton";
+import Filter from "@/components/Filter";
 import MenuCard from "@/components/MenuCard";
+import SearchBar from "@/components/SearchBar";
 import dummyData from "@/lib/data";
 import cn from "clsx";
+import { useLocalSearchParams } from "expo-router";
+import { useMemo } from "react";
 import { FlatList, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
 const Search = () => {
+  const localSearchParams = useLocalSearchParams<{
+    query?: string;
+    category?: string;
+  }>();
+
   const { menu } = dummyData;
+
+  const activeCategory = localSearchParams.category || "all";
+  const searchQuery = localSearchParams.query?.toLowerCase() || "";
+
+  const filteredMenu = useMemo(
+    () =>
+      menu.filter((item) => {
+        // Category filter
+        const matchesCategory =
+          activeCategory === "all" ||
+          item.category_name.toLowerCase() === activeCategory.toLowerCase();
+
+        // Search query filter
+        const matchesQuery =
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery);
+
+        return matchesCategory && matchesQuery;
+      }),
+    [menu, activeCategory, searchQuery],
+  );
 
   return (
     <SafeAreaView className="h-full bg-white">
       <FlatList
-        data={menu}
+        data={filteredMenu}
         renderItem={({ item, index }) => {
           const isFirstRightColItem = index % 2 === 0;
           return (
@@ -45,13 +76,19 @@ const Search = () => {
                 <CartButton />
               </View>
 
-              <Text>Search Input</Text>
+              <SearchBar />
 
-              <Text>Filter</Text>
+              <Filter categories={dummyData.categories} />
             </View>
           );
         }}
-        ListEmptyComponent={() => false && <Text>No Results </Text>}
+        ListEmptyComponent={() => (
+          <View className="items-center mt-20">
+            <Text className="text-gray-400 paragraph-medium">
+              No matching items found
+            </Text>
+          </View>
+        )}
       />
     </SafeAreaView>
   );
