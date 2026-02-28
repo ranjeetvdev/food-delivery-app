@@ -1,8 +1,11 @@
 import { appwriteConfig } from "@/lib/appwrite";
+import { useCartStore } from "@/store/cart.store";
 import { Image, Platform, Text, TouchableOpacity } from "react-native";
 
-const MenuCard = ({ item: { image_url, name, price } }: any) => {
+const MenuCard = ({ item: { id, name, price, image_url } }: any) => {
   const imageUrl = `${image_url}?project=${appwriteConfig.projectId}`;
+
+  const { addItem } = useCartStore();
 
   return (
     <TouchableOpacity
@@ -25,7 +28,11 @@ const MenuCard = ({ item: { image_url, name, price } }: any) => {
         {name}
       </Text>
       <Text className="mb-4 text-gray-200 body-regular">From ₹{price}</Text>
-      <TouchableOpacity onPress={() => {}}>
+      <TouchableOpacity
+        onPress={() =>
+          addItem({ id, name, price, image_url: imageUrl, customizations: [] })
+        }
+      >
         <Text className="paragraph-bold text-primary">Add to Cart +</Text>
       </TouchableOpacity>
     </TouchableOpacity>
