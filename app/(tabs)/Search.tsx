@@ -2,12 +2,14 @@ import CartButton from "@/components/CartButton";
 import Filter from "@/components/Filter";
 import MenuCard from "@/components/MenuCard";
 import SearchBar from "@/components/SearchBar";
+import { images } from "@/constants";
 import dummyData from "@/lib/data";
-import cn from "clsx";
 import { useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
-import { FlatList, Text, View } from "react-native";
+import { FlatList, Image, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import cn from "clsx";
 
 const Search = () => {
   const localSearchParams = useLocalSearchParams<{
@@ -39,7 +41,7 @@ const Search = () => {
   );
 
   return (
-    <SafeAreaView className="h-full bg-white">
+    <SafeAreaView className="h-full bg-white-100">
       <FlatList
         data={filteredMenu}
         renderItem={({ item, index }) => {
@@ -47,7 +49,7 @@ const Search = () => {
           return (
             <View
               className={cn(
-                "flex-1 max-w-[48%]",
+                "flex-1 max-w-[48%] mb-5",
                 isFirstRightColItem ? "mt-0" : "mt-10",
               )}
             >
@@ -57,10 +59,14 @@ const Search = () => {
         }}
         keyExtractor={(item) => item.name}
         numColumns={2}
-        contentContainerClassName="gap-7 px-5 pb-32"
+        columnWrapperStyle={{
+          justifyContent: "space-between",
+          gap: 14,
+        }}
+        contentContainerClassName="px-5 pb-32"
         ListHeaderComponent={() => {
           return (
-            <View className="gap-5 my-5">
+            <View className="gap-5 my-5 mb-12">
               <View className="flex-row w-full flex-between">
                 <View className="flex-start">
                   <Text className="uppercase small-bold text-primary">
@@ -68,7 +74,7 @@ const Search = () => {
                   </Text>
                   <View className="flex-row flex-start gap-x-1 mt-0.5">
                     <Text className="paragraph-semibold text-dark-100">
-                      Find your favorite
+                      Find your Favorite Food
                     </Text>
                   </View>
                 </View>
@@ -83,9 +89,19 @@ const Search = () => {
           );
         }}
         ListEmptyComponent={() => (
-          <View className="items-center mt-20">
-            <Text className="text-gray-400 paragraph-medium">
-              No matching items found
+          <View className="items-center justify-center px-8 mt-20">
+            <Image
+              source={images.emptyState}
+              className="size-40"
+              resizeMode="contain"
+            />
+
+            <Text className="mt-6 text-lg font-semibold center text- text-dark-100">
+              Nothing matched your search
+            </Text>
+
+            <Text className="mt-2 text-center text-gray-400">
+              Try a different search term or check for typos.
             </Text>
           </View>
         )}
