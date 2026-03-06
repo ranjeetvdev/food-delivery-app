@@ -54,7 +54,7 @@ const dummyData = {
       description: "Beef patty, cheese, lettuce, tomato",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/044/844/600/large_2x/homemade-fresh-tasty-burger-with-meat-and-cheese-classic-cheese-burger-and-vegetable-ai-generated-free-png.png",
-      price: 25.99,
+      price: 125.99,
       rating: 4.5,
       calories: 550,
       protein: 25,
@@ -66,7 +66,7 @@ const dummyData = {
       description: "Loaded with cheese and pepperoni slices",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/023/742/417/large_2x/pepperoni-pizza-isolated-illustration-ai-generative-free-png.png",
-      price: 30.99,
+      price: 130.99,
       rating: 4.7,
       calories: 700,
       protein: 30,
@@ -84,7 +84,7 @@ const dummyData = {
       description: "Stuffed with beans, rice, salsa",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/055/133/581/large_2x/deliciously-grilled-burritos-filled-with-beans-corn-and-fresh-vegetables-served-with-lime-wedge-and-cilantro-isolated-on-transparent-background-free-png.png",
-      price: 20.99,
+      price: 120.99,
       rating: 4.2,
       calories: 480,
       protein: 18,
@@ -96,7 +96,7 @@ const dummyData = {
       description: "Smoky BBQ sauce, crispy bacon, cheddar",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/060/236/245/large_2x/a-large-hamburger-with-cheese-onions-and-lettuce-free-png.png",
-      price: 27.5,
+      price: 127.5,
       rating: 4.8,
       calories: 650,
       protein: 29,
@@ -108,7 +108,7 @@ const dummyData = {
       description: "Grilled chicken, lettuce, Caesar dressing",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/048/930/603/large_2x/caesar-wrap-grilled-chicken-isolated-on-transparent-background-free-png.png",
-      price: 21.5,
+      price: 121.5,
       rating: 4.4,
       calories: 490,
       protein: 28,
@@ -120,7 +120,7 @@ const dummyData = {
       description: "Roasted veggies, pesto, cheese",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/047/832/012/large_2x/grilled-sesame-seed-bread-veggie-sandwich-with-tomato-and-onion-free-png.png",
-      price: 19.99,
+      price: 119.99,
       rating: 4.1,
       calories: 420,
       protein: 19,
@@ -132,7 +132,7 @@ const dummyData = {
       description: "Two juicy beef patties and cheese",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/060/359/627/large_2x/double-cheeseburger-with-lettuce-tomatoes-cheese-and-sesame-bun-free-png.png",
-      price: 32.99,
+      price: 132.99,
       rating: 4.9,
       calories: 720,
       protein: 35,
@@ -150,7 +150,7 @@ const dummyData = {
       description: "Spicy paneer, mint chutney, veggies",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/057/913/530/large_2x/delicious-wraps-a-tantalizing-array-of-wraps-filled-with-vibrant-vegetables-succulent-fillings-and-fresh-ingredients-artfully-arranged-for-a-mouthwatering-culinary-experience-free-png.png",
-      price: 23.99,
+      price: 123.99,
       rating: 4.6,
       calories: 470,
       protein: 20,
@@ -162,7 +162,7 @@ const dummyData = {
       description: "Rice, beans, corn, guac, salsa",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/057/466/374/large_2x/healthy-quinoa-bowl-with-avocado-tomato-and-black-beans-ingredients-free-png.png",
-      price: 26.49,
+      price: 126.49,
       rating: 4.7,
       calories: 610,
       protein: 24,
@@ -174,7 +174,7 @@ const dummyData = {
       description: "Crispy chicken, spicy sauce, pickles",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/051/814/008/large_2x/a-grilled-chicken-sandwich-with-lettuce-and-tomatoes-free-png.png",
-      price: 24.99,
+      price: 124.99,
       rating: 4.3,
       calories: 540,
       protein: 26,
@@ -192,7 +192,7 @@ const dummyData = {
       description: "Tomato, mozzarella, fresh basil",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/058/700/845/large_2x/free-isolated-on-transparent-background-delicious-pizza-topped-with-fresh-tomatoes-basil-and-melted-cheese-perfect-for-food-free-png.png",
-      price: 26.99,
+      price: 126.99,
       rating: 4.1,
       calories: 590,
       protein: 21,
@@ -204,7 +204,7 @@ const dummyData = {
       description: "Grilled chicken, quinoa, veggies",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/056/106/379/large_2x/top-view-salad-with-chicken-avocado-tomatoes-and-lettuce-free-png.png",
-      price: 29.99,
+      price: 129.99,
       rating: 4.8,
       calories: 580,
       protein: 38,
@@ -216,7 +216,7 @@ const dummyData = {
       description: "Paneer cubes, spicy masala, rice, beans",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/056/565/254/large_2x/burrito-with-cauliflower-and-vegetables-free-png.png",
-      price: 24.99,
+      price: 124.99,
       rating: 4.2,
       calories: 510,
       protein: 22,
@@ -228,7 +228,7 @@ const dummyData = {
       description: "Grilled chicken, lettuce, cheese, tomato",
       image_url:
         "https://static.vecteezy.com/system/resources/previews/060/364/135/large_2x/a-flavorful-club-sandwich-with-turkey-bacon-and-fresh-vegetables-sliced-and-isolated-on-a-transparent-background-free-png.png",
-      price: 27.49,
+      price: 127.49,
       rating: 4.5,
       calories: 610,
       protein: 31,
