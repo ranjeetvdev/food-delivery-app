@@ -5,7 +5,7 @@ const index = () => {
   const { isAuthenticated } = userAuthStore();
   console.log("Is Authenticated -", isAuthenticated);
 
-  return <Redirect href={isAuthenticated ? "/(tabs)" : "/SignIn"} />;
+  return <Redirect href={isAuthenticated ? "/(tabs)" : "/signin"} />;
 };
 
 export default index;
