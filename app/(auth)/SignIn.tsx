@@ -1,12 +1,14 @@
 import CustomButton from "@/components/CustomButton";
 import CustomInput from "@/components/CustomInput";
 import { signIn } from "@/lib/appwrite";
+import userAuthStore from "@/store/auth.store";
 import * as Sentry from "@sentry/react-native";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, View } from "react-native";
 
 const SignIn = () => {
+  const { fetchAuthenticatedUser } = userAuthStore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
   const { email, password } = form;
@@ -21,13 +23,14 @@ const SignIn = () => {
     setIsSubmitting(true);
 
     try {
-      await signIn({ email, password });
+      await signIn({ email: email.trim(), password });
+      await fetchAuthenticatedUser();
 
       router.replace("/");
     } catch (error: any) {
       Alert.alert("Error", error.message);
 
-      Sentry.captureEvent(error);
+      Sentry.captureException(error);
     } finally {
       setIsSubmitting(false);
     }
@@ -57,7 +60,7 @@ const SignIn = () => {
         <Text className="text-gray-100 base-regular">
           Don&apos;t have an account?
         </Text>
-        <Link href="/SignUp" className="text-primary base-bold">
+        <Link href="/signup" className="text-primary base-bold">
           Sign Up
         </Link>
       </View>
