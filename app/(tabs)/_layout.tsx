@@ -63,7 +63,7 @@ const TabLayout = () => {
         }}
       />
       <Tabs.Screen
-        name="Search"
+        name="search"
         options={{
           title: "Search",
           tabBarIcon: ({ focused }) => (
@@ -72,7 +72,7 @@ const TabLayout = () => {
         }}
       />
       <Tabs.Screen
-        name="Cart"
+        name="cart"
         options={{
           title: "Cart",
           tabBarIcon: ({ focused }) => (
@@ -81,7 +81,7 @@ const TabLayout = () => {
         }}
       />
       <Tabs.Screen
-        name="Profile"
+        name="profile"
         options={{
           title: "Profile",
           tabBarIcon: ({ focused }) => (
