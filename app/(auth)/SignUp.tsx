@@ -1,11 +1,13 @@
 import CustomButton from "@/components/CustomButton";
 import CustomInput from "@/components/CustomInput";
 import { createUser } from "@/lib/appwrite";
+import userAuthStore from "@/store/auth.store";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, View } from "react-native";
 
 const SignUp = () => {
+  const { fetchAuthenticatedUser } = userAuthStore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const { name, email, password } = form;
@@ -15,8 +17,10 @@ const SignUp = () => {
       return Alert.alert("Error", "Please fill the detail in all fields!");
 
     setIsSubmitting(true);
+
     try {
-      await createUser({ email, password, name });
+      await createUser({ email: email.trim(), password, name: name.trim() });
+      await fetchAuthenticatedUser();
 
       router.replace("/");
     } catch (error: any) {
@@ -56,7 +60,7 @@ const SignUp = () => {
         <Text className="text-gray-100 base-regular">
           Already have an account?
         </Text>
-        <Link href="/SignIn" className="text-primary base-bold">
+        <Link href="/signin" className="text-primary base-bold">
           Sign In
         </Link>
       </View>
