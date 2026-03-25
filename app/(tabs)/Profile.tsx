@@ -1,11 +1,36 @@
 import CustomHeader from "@/components/CustomHeader";
 import { images } from "@/constants";
+import { logout } from "@/lib/appwrite";
 import userAuthStore from "@/store/auth.store";
-import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import { router } from "expo-router";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Profile = () => {
-  const { user } = userAuthStore();
+  const { user, setLoading, setUser, isLoading, setIsAuthenticated } =
+    userAuthStore();
+
+  const handleLogout = async () => {
+    setLoading(true);
+
+    try {
+      await logout();
+      setUser(null);
+      setIsAuthenticated(false);
+      router.replace("/(auth)/signin");
+    } catch (error: any) {
+      console.error("Logout failed:", error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const profileData = [
     {
@@ -39,6 +64,7 @@ const Profile = () => {
       icon: images.location,
     },
   ];
+
   return (
     <SafeAreaView className="h-full bg-white">
       <FlatList
@@ -53,10 +79,12 @@ const Profile = () => {
             <View className="items-center mt-6 mb-28">
               <View className="relative">
                 <Image
-                  src={
-                    user
-                      ? user.avatar
-                      : "https://ranjeettechsolutions.vercel.app/Logo.png"
+                  source={
+                    user?.avatar
+                      ? {
+                          uri: user.avatar,
+                        }
+                      : images.avatar
                   }
                   className="rounded-full size-28"
                 />
@@ -102,13 +130,22 @@ const Profile = () => {
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="flex-row items-center justify-center gap-2 py-3 border border-red-300 rounded-full">
-                  <Image
-                    source={images.logout}
-                    className="size-6"
-                    resizeMode="contain"
-                  />
-                  <Text className="text-red-400 base-semibold">Logout</Text>
+                <TouchableOpacity
+                  className="flex-row items-center justify-center gap-2 py-3 border border-red-300 rounded-full"
+                  onPress={handleLogout}
+                >
+                  {isLoading ? (
+                    <ActivityIndicator size="small" color="white" />
+                  ) : (
+                    <>
+                      <Image
+                        source={images.logout}
+                        className="size-6"
+                        resizeMode="contain"
+                      />
+                      <Text className="text-red-400 base-semibold">Logout</Text>
+                    </>
+                  )}
                 </TouchableOpacity>
               </View>
             </View>
