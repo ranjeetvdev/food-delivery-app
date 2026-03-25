@@ -29,7 +29,7 @@ const userAuthStore = create<AuthState>((set) => ({
 
     try {
       const user: unknown = await getCurrentUser();
-      console.log("Current user -", user);
+      console.log("Current user -", JSON.stringify(user, null, 2));
 
       if (user) set({ isAuthenticated: true, user: user as User });
       else set({ isAuthenticated: false, user: null });
